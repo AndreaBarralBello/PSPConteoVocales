@@ -1,26 +1,34 @@
+/**
+ * Hilo que cuenta las vocales 'o' de un texto
+ * HiloO
+ */
 public class HiloO extends Thread {
-    String text;
+
+    // Atributos
+    String texto;
     ContadorCompartido contador;
 
-    public HiloO(String text, ContadorCompartido contador) {
-        this.text = text;
+    // Constructor
+    public HiloO(String texto, ContadorCompartido contador) {
+        this.texto = texto;
         this.contador = contador;
     }
 
-    public int contarO(String text) {
-        int vocal = 0;
-        for (int i = 0; i < text.length(); i++) {
-            if (text.charAt(i) == 'o') {
-                vocal++;
-            }
-        }
-        return vocal;
-    }
-
+    /**
+     * Método que se ejecuta al iniciar el hilo
+     */
     @Override
     public void run() {
-        int encontradas = contarO(text);
-        contador.sumarVocales(encontradas);
+
+        int encontradas = 0;
+
+        for (int i = 0; i < texto.length(); i++) {
+            if (texto.charAt(i) == 'o') {
+                contador.sumarVocales(1);
+                encontradas++;
+            }
+        }
+
         System.out.println("[HILO O]: Encontré " + encontradas + " vocales 'o'");
     }
 }

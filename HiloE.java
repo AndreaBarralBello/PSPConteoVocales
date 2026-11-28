@@ -1,28 +1,34 @@
-
-
+/**
+ * Hilo que cuenta las vocales 'e' de un texto
+ * HiloE
+ */
 public class HiloE extends Thread {
-    String text;
+
+    // Atributos
+    String texto;
     ContadorCompartido contador;
 
-    public HiloE(String text, ContadorCompartido contador) {
-        this.text = text;
+    // Constructor
+    public HiloE(String texto, ContadorCompartido contador) {
+        this.texto = texto;
         this.contador = contador;
     }
 
-    public int contarE(String text) {
-        int vocal = 0;
-        for (int i = 0; i < text.length(); i++) {
-            if (text.charAt(i) == 'e') {
-                vocal++;
-            }
-        }
-        return vocal;
-    }
-
+    /**
+     * Método que se ejecuta al iniciar el hilo
+     */
     @Override
     public void run() {
-        int encontradas = contarE(text);
-        contador.sumarVocales(encontradas);
+
+        int encontradas = 0;
+
+        for (int i = 0; i < texto.length(); i++) {
+            if (texto.charAt(i) == 'e') {
+                contador.sumarVocales(1);
+                encontradas++;
+            }
+        }
+
         System.out.println("[HILO E]: Encontré " + encontradas + " vocales 'e'");
     }
 }

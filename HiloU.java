@@ -1,26 +1,34 @@
+/**
+ * Hilo que cuenta las vocales 'u' de un texto
+ * HiloU
+ */
 public class HiloU extends Thread {
-    String text;
+
+    // Atributos
+    String texto;
     ContadorCompartido contador;
 
-    public HiloU(String text, ContadorCompartido contador) {
-        this.text = text;
+    // Constructor
+    public HiloU(String texto, ContadorCompartido contador) {
+        this.texto = texto;
         this.contador = contador;
     }
 
-    public int contarU(String text) {
-        int vocal = 0;
-        for (int i = 0; i < text.length(); i++) {
-            if (text.charAt(i) == 'u') {
-                vocal++;
-            }
-        }
-        return vocal;
-    }
-
+    /**
+     * Método que se ejecuta al iniciar el hilo
+     */
     @Override
     public void run() {
-        int encontradas = contarU(text);
-        contador.sumarVocales(encontradas);
+
+        int encontradas = 0;
+
+        for (int i = 0; i < texto.length(); i++) {
+            if (texto.charAt(i) == 'u') {
+                contador.sumarVocales(1);
+                encontradas++;
+            }
+        }
+
         System.out.println("[HILO U]: Encontré " + encontradas + " vocales 'u'");
     }
 }

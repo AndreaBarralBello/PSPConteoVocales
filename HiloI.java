@@ -1,26 +1,34 @@
+/**
+ * Hilo que cuenta las vocales 'i' de un texto
+ * HiloI
+ */
 public class HiloI extends Thread {
-    String text;
+
+    // Atributos
+    String texto;
     ContadorCompartido contador;
 
-    public HiloI(String text, ContadorCompartido contador) {
-        this.text = text;
+    // Constructor
+    public HiloI(String texto, ContadorCompartido contador) {
+        this.texto = texto;
         this.contador = contador;
     }
 
-    public int contarI(String text) {
-        int vocal = 0;
-        for (int i = 0; i < text.length(); i++) {
-            if (text.charAt(i) == 'i') {
-                vocal++;
-            }
-        }
-        return vocal;
-    }
-
+    /**
+     * Método que se ejecuta al iniciar el hilo
+     */
     @Override
     public void run() {
-        int encontradas = contarI(text);
-        contador.sumarVocales(encontradas);
+
+        int encontradas = 0;
+
+        for (int i = 0; i < texto.length(); i++) {
+            if (texto.charAt(i) == 'i') {
+                contador.sumarVocales(1);
+                encontradas++;
+            }
+        }
+
         System.out.println("[HILO I]: Encontré " + encontradas + " vocales 'i'");
     }
 }

@@ -1,16 +1,28 @@
+/**
+ * Clase que almacena el recurso compartido por todos los hilos
+ * 
+ */
+
 public class ContadorCompartido {
     
-    //variable compartida por todos los hilos
+    //Variable compartida por todos los hilos, donde se anota el total
     private int totalVocales;
 
     
 
-    //método sincronizado, solo lo ejecuta un hilo a la vez
-    public synchronized void sumarVocales (int cantidad){
+    /**
+     * Incrementa el contador total de vocales de manera sincronizada
+     * @param cantidad Número de vocales encontradas por cada hilo
+     */
+    public  void sumarVocales (int cantidad){
 
         totalVocales += cantidad;
     }
 
+    /**
+     * Devuelve el total de vocales acumuladas 
+     * @return Número total de vocales contadas
+     */
     public int getTotalVocales() {
         return totalVocales;
     }
